@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WanderBudget — Trip Budget Planner</title>
+<meta name="description" content="Plan a trip budget with destination presets, per-day costs, one-off expenses, contingency and saved scenarios.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand"><span class="compass" aria-hidden="true">🧭</span><div><h1>WanderBudget</h1><p>Plan the trip. Know the number before you book.</p></div></div>
+    <div class="hero-note">Sample estimates only — edit every figure to match your real prices.</div>
+  </div>
+</header>
+<main class="layout">
+  <section class="card controls" aria-label="Trip inputs">
+    <h2>1 · Destination preset</h2>
+    <div class="presets" id="presets"></div>
+    <p class="hint" id="presetHint"></p>
+
+    <h2>2 · Trip basics</h2>
+    <div class="grid2">
+      <label>Trip name<input id="tripName" type="text" value="Istanbul long weekend"></label>
+      <label>Travel style
+        <select id="style"><option value="backpacker">Backpacker</option><option value="comfort" selected>Comfort</option><option value="premium">Premium</option></select>
+      </label>
+      <label>Days<input id="days" type="number" min="1" max="365" value="5"></label>
+      <label>Travelers<input id="travelers" type="number" min="1" max="50" value="2"></label>
+      <label>Currency
+        <select id="currency"><option value="USD" selected>USD $</option><option value="EUR">EUR €</option><option value="EGP">EGP E£</option></select>
+      </label>
+      <label>Contingency %<input id="contingency" type="number" min="0" max="100" value="10"></label>
+    </div>
+    <p class="hint">Static demo rates: 1 USD = 0.92 EUR = 48 EGP. Not live exchange rates.</p>
+
+    <h2>3 · Per day, per person <span class="unit">(USD base)</span></h2>
+    <div class="grid2">
+      <label>Lodging / day<input id="lodging" type="number" min="0" step="1" value="55"></label>
+      <label>Food / day<input id="food" type="number" min="0" step="1" value="35"></label>
+      <label>Transport / day<input id="transport" type="number" min="0" step="1" value="12"></label>
+      <label>Activities / day<input id="activities" type="number" min="0" step="1" value="20"></label>
+    </div>
+
+    <h2>4 · One-off costs <span class="unit">(per person, USD base)</span></h2>
+    <div class="grid2">
+      <label>Flights<input id="flights" type="number" min="0" step="1" value="320"></label>
+      <label>Visa<input id="visa" type="number" min="0" step="1" value="50"></label>
+      <label>Insurance<input id="insurance" type="number" min="0" step="1" value="35"></label>
+      <label>Other one-off<input id="other" type="number" min="0" step="1" value="0"></label>
+    </div>
+  </section>
+
+  <aside class="card summary" aria-label="Budget summary">
+    <h2>Your budget</h2>
+    <div class="total" id="total">—</div>
+    <div class="substats">
+      <div><span>Per person</span><strong id="perPerson">—</strong></div>
+      <div><span>Per day (all)</span><strong id="perDay">—</strong></div>
+      <div><span>Per person / day</span><strong id="perPersonDay">—</strong></div>
+    </div>
+    <h3>Where it goes</h3>
+    <div id="bars"></div>
+    <div class="actions">
+      <button id="saveBtn" type="button">💾 Save scenario</button>
+      <button id="copyBtn" type="button" class="secondary">📋 Copy summary</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <h3>Saved scenarios</h3>
+    <ul class="scenarios" id="scenarios"></ul>
+    <p class="hint">Scenarios are stored only in your browser (localStorage).</p>
+  </aside>
+</main>
+<footer>WanderBudget is a demo planner. Preset prices and demo exchange rates are sample estimates, not quotes — always check real fares and rates before booking.</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
